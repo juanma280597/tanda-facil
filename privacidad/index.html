@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aviso de privacidad | TandaFácil</title>
+    <meta
+      name="description"
+      content="Conoce cómo protege tu privacidad TandaFácil: funcionamiento local en el navegador sin cuentas ni base de datos, uso de localStorage y enlaces con fragmento URL."
+    />
+    <link rel="canonical" href="https://tandafacil-mx.pages.dev/privacidad/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="TandaFácil" />
+    <meta property="og:title" content="Aviso de privacidad | TandaFácil" />
+    <meta
+      property="og:description"
+      content="Información transparente sobre el almacenamiento local en tu dispositivo y el funcionamiento sin servidor de TandaFácil."
+    />
+    <meta property="og:url" content="https://tandafacil-mx.pages.dev/privacidad/" />
+    <meta
+      property="og:image"
+      content="https://tandafacil-mx.pages.dev/og-image.svg"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">$</span>
+          <span>TandaFácil</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/">Calculadora</a>
+          <a href="/como-organizar-una-tanda/">Cómo organizar</a>
+          <a href="/formato-de-tanda/">Formato imprimible</a>
+          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <div class="container">
+        <article class="card prose">
+          <h1>Política y aviso de privacidad</h1>
+          <p>
+            <strong>TandaFácil</strong> está diseñada desde su arquitectura para funcionar
+            sin recopilar datos personales en servidores propios: no pedimos registro, no
+            solicitamos correo electrónico, teléfono ni datos bancarios, y no contamos con
+            una base de datos central donde se almacenen tus tandas.
+          </p>
+
+          <h2>1. Procesamiento y almacenamiento local en tu navegador</h2>
+          <p>
+            Todos los cálculos de fechas, montos, sorteos de turnos y registros de pagos se
+            ejecutan directamente en tu navegador web. Para que no pierdas tu avance al
+            cerrar la pestaña, la aplicación guarda el estado de tu tanda en el
+            almacenamiento local de tu propio navegador (<code>localStorage</code>).
+          </p>
+          <p>
+            Puedes borrar esa información en cualquier momento usando el botón
+            <em>Reiniciar tanda</em> dentro de la calculadora o limpiando los datos del
+            sitio desde la configuración de tu navegador.
+          </p>
+
+          <h2>2. Enlaces para compartir (fragmento <code>#</code> de la URL)</h2>
+          <p>
+            Cuando decides generar un enlace para compartir tu calendario, los datos que
+            capturaste (nombre de la tanda, montos, fechas, nombres escritos y casillas de
+            pago) se codifican en el fragmento de la dirección web (la parte posterior al
+            símbolo <code>#</code>). En la navegación HTTP estándar, el navegador procesa
+            ese fragmento localmente.
+          </p>
+          <p>
+            <strong>Recomendación de privacidad:</strong> cualquier persona que reciba ese
+            enlace podrá visualizar los nombres y el estado incluidos en él. Utiliza solo
+            nombres cortos o apodos identificables entre tu grupo y evita escribir números
+            de cuenta, teléfonos o direcciones dentro de los campos de texto.
+          </p>
+
+          <h2>3. Infraestructura de alojamiento estático</h2>
+          <p>
+            Este sitio se sirve como archivos estáticos a través de Cloudflare Pages. Al
+            cargar las páginas, el proveedor de infraestructura procesa de forma estándar
+            datos técnicos de red (como la dirección IP y encabezados HTTP del navegador)
+            necesarios para entregar el sitio de forma segura y mitigar tráfico
+            automatizado malicioso.
+          </p>
+
+          <h2>4. Espacios publicitarios y servicios externos</h2>
+          <p>
+            Actualmente el sitio no carga scripts publicitarios ni rastreadores de
+            terceros. En caso de habilitarse anuncios en el futuro para sostener la
+            gratuidad de la herramienta, esta página se actualizará oportunamente para
+            detallar los proveedores correspondientes y las opciones de control de cookies.
+          </p>
+          <p>
+            Al pulsar el botón <em>Compartir por WhatsApp</em>, tu navegador abre un enlace
+            externo hacia <code>wa.me</code> únicamente por acción directa tuya; una vez en
+            WhatsApp, aplica la política de privacidad de dicho servicio.
+          </p>
+
+          <h2>5. Dudas o comentarios</h2>
+          <p>
+            Si tienes alguna consulta técnica sobre el funcionamiento del código —que es
+            público y auditable—, puedes comunicarte a través de nuestra página de
+            <a href="/contacto/">contacto</a>.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>TandaFácil</strong> — Herramienta gratuita de organización personal en tu
+          navegador. No capta ni intermedia dinero.
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Calculadora</a></li>
+          <li><a href="/como-organizar-una-tanda/">Guía</a></li>
+          <li><a href="/formato-de-tanda/">Formato imprimible</a></li>
+          <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+          <li><a href="/privacidad/" aria-current="page">Privacidad</a></li>
+          <li><a href="/terminos/">Términos</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/static-page.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formato de tanda para imprimir gratis (PDF y papel) | TandaFácil</title>
+    <meta
+      name="description"
+      content="Plantilla y formato de tanda listo para imprimir o guardar en PDF: hoja de turnos con fecha, firma de entrega y cuadrícula de control de pagos por ronda."
+    />
+    <link rel="canonical" href="https://tandafacil-mx.pages.dev/formato-de-tanda/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="TandaFácil" />
+    <meta
+      property="og:title"
+      content="Formato de tanda para imprimir gratis (PDF y papel) | TandaFácil"
+    />
+    <meta
+      property="og:description"
+      content="Personaliza el número de turnos, imprime tu hoja de control de tanda o guárdala en PDF para llenarla a mano."
+    />
+    <meta property="og:url" content="https://tandafacil-mx.pages.dev/formato-de-tanda/" />
+    <meta
+      property="og:image"
+      content="https://tandafacil-mx.pages.dev/og-image.svg"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">$</span>
+          <span>TandaFácil</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/">Calculadora</a>
+          <a href="/como-organizar-una-tanda/">Cómo organizar</a>
+          <a href="/formato-de-tanda/" aria-current="page">Formato imprimible</a>
+          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <div class="container">
+        <section class="hero no-print">
+          <span class="hero-eyebrow">Plantilla lista para papel o PDF</span>
+          <h1>Formato de tanda para imprimir y llenar a mano</h1>
+          <p class="hero-lead">
+            Si llevas tu tanda o cundina en efectivo o prefieres recabar firma física cada
+            vez que entregas la bolsa, personaliza aquí el número de turnos e imprime la
+            hoja limpia sin menús ni botones. ¿Ya tienes nombres y fecha de inicio?
+            También puedes generar el calendario con fechas automáticas desde la
+            <a href="/">calculadora principal</a>.
+          </p>
+        </section>
+
+        <!-- ESPACIO_ANUNCIO: bloque superior reservado para publicidad futura (sin código de AdSense ni scripts externos) -->
+        <div class="ad-slot no-print" aria-hidden="true"><!-- ESPACIO_ANUNCIO_FORMATO --></div>
+
+        <section class="card no-print" aria-labelledby="h-personalizar-hoja">
+          <div class="card-header">
+            <h2 id="h-personalizar-hoja">Personaliza la plantilla antes de imprimir</h2>
+            <button type="button" id="btn-print-sheet" class="btn btn-primary">
+              Imprimir formato / Guardar PDF
+            </button>
+          </div>
+          <div class="form-grid form-grid-5">
+            <div class="field">
+              <label for="sheet-rows">Cantidad de turnos</label>
+              <select id="sheet-rows">
+                <option value="5">5 turnos</option>
+                <option value="8">8 turnos</option>
+                <option value="10" selected>10 turnos</option>
+                <option value="12">12 turnos</option>
+                <option value="15">15 turnos</option>
+                <option value="20">20 turnos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sheet-title">Nombre de la tanda (opcional)</label>
+              <input
+                type="text"
+                id="sheet-title"
+                maxlength="60"
+                placeholder="Dejar línea para llenar a mano"
+              />
+            </div>
+            <div class="field">
+              <label for="sheet-organizer">Organizador(a) (opcional)</label>
+              <input
+                type="text"
+                id="sheet-organizer"
+                maxlength="60"
+                placeholder="Nombre de quien organiza"
+              />
+            </div>
+            <div class="field">
+              <label for="sheet-amount">Aportación MXN (opcional)</label>
+              <input
+                type="number"
+                id="sheet-amount"
+                min="1"
+                step="0.01"
+                placeholder="Ej. 500"
+              />
+            </div>
+            <div class="field">
+              <label for="sheet-freq">Frecuencia (opcional)</label>
+              <input
+                type="text"
+                id="sheet-freq"
+                maxlength="40"
+                placeholder="Ej. Quincenal (15 y último)"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- HOJA IMPRIMIBLE -->
+        <section class="card card-breakable" aria-label="Vista de hoja imprimible">
+          <h2 style="margin-top: 0; text-align: center">
+            HOJA DE CONTROL DE TANDA Y REGISTRO DE ENTREGAS
+          </h2>
+
+          <div class="sheet-meta-grid">
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Nombre de la tanda</div>
+              <div class="sheet-line-val" id="out-sheet-title">______________________</div>
+            </div>
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Organizador(a)</div>
+              <div class="sheet-line-val" id="out-sheet-organizer">
+                ______________________
+              </div>
+            </div>
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Frecuencia y día límite</div>
+              <div class="sheet-line-val" id="out-sheet-freq">______________________</div>
+            </div>
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Aportación por persona</div>
+              <div class="sheet-line-val" id="out-sheet-amount">$ ______________</div>
+            </div>
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Bolsa total por ronda</div>
+              <div class="sheet-line-val" id="out-sheet-pool">$ ______________</div>
+            </div>
+            <div class="sheet-line-box">
+              <div class="sheet-line-label">Inicio / Término</div>
+              <div class="sheet-line-val">____/____/____ al ____/____/____</div>
+            </div>
+          </div>
+
+          <h3>1. Orden de turnos y acuse de entrega de la bolsa</h3>
+          <div class="table-wrap" style="margin-bottom: 1.1rem">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">N.º</th>
+                  <th scope="col">Nombre del integrante</th>
+                  <th scope="col">Teléfono / Contacto</th>
+                  <th scope="col">Fecha de cobro</th>
+                  <th scope="col">Firma o folio de recibido</th>
+                </tr>
+              </thead>
+              <tbody id="sheet-turns-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3>2. Registro de aportaciones pagadas por ronda</h3>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr id="sheet-grid-head"></tr>
+              </thead>
+              <tbody id="sheet-grid-tbody"></tbody>
+            </table>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0.85rem 0 0">
+            Acuerdos adicionales del grupo (hora límite de depósito, cuenta o medio de
+            entrega): ____________________________________________________________________
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container footer-inner">
+        <div>
+          <strong>TandaFácil</strong> — Herramienta gratuita de organización personal en tu
+          navegador. No capta ni intermedia dinero.
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Calculadora</a></li>
+          <li><a href="/como-organizar-una-tanda/">Guía</a></li>
+          <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="/terminos/">Términos</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/formato.ts"></script>
+  </body>
+</html>

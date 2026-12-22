@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preguntas frecuentes sobre tandas y TandaFácil</title>
+    <meta
+      name="description"
+      content="Respuestas claras a dudas comunes al organizar una tanda o cundina en México: cálculo de bolsa y aportaciones, quincenas de febrero y 31 días, sorteo justo y privacidad."
+    />
+    <link
+      rel="canonical"
+      href="https://tandafacil-mx.pages.dev/preguntas-frecuentes/"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="TandaFácil" />
+    <meta
+      property="og:title"
+      content="Preguntas frecuentes sobre tandas y TandaFácil"
+    />
+    <meta
+      property="og:description"
+      content="Resuelve dudas sobre fechas quincenales, números compartidos, sorteo de turnos, enlaces sin servidor y respaldo de pagos."
+    />
+    <meta
+      property="og:url"
+      content="https://tandafacil-mx.pages.dev/preguntas-frecuentes/"
+    />
+    <meta
+      property="og:image"
+      content="https://tandafacil-mx.pages.dev/og-image.svg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿La persona que recibe la tanda en una ronda también paga su aportación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, en el esquema tradicional de tanda todos los integrantes aportan el mismo monto en todas las rondas. Por ejemplo, en una tanda de 10 personas de $500, la bolsa total es de $5,000: quien cobra recibe $4,500 reunidos por las otras 9 personas más sus propios $500 de esa ronda. En la práctica muchos organizadores simplemente no le cobran sus $500 ese día y le entregan los $4,500 netos, lo cual equivale exactamente al mismo saldo final."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la diferencia entre pago catorcenal y pago quincenal en la calculadora?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La frecuencia catorcenal suma exactamente 14 días calendario entre cada ronda (por ejemplo, un viernes sí y un viernes no). En cambio, la frecuencia quincenal sigue los días 15 y último día de cada mes, adaptándose de forma automática a febrero (día 28 o 29 en año bisiesto) y a los meses de 30 o 31 días."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo garantiza TandaFácil que el sorteo de números sea justo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El sorteo utiliza el algoritmo de barajado Fisher–Yates alimentado por la interfaz criptográfica del navegador (crypto.getRandomValues) con muestreo sin sesgo de módulo. De esta manera cada permutación posible de integrantes tiene la misma probabilidad matemática y no depende de cálculos predecibles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde se guardan los nombres y el control de pagos de mi tanda?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TandaFácil no utiliza cuentas ni bases de datos en ningún servidor. Los datos se guardan localmente en el navegador del dispositivo que estás usando mediante localStorage. Si borras los datos del navegador o cambias de teléfono, puedes recuperar o trasladar tu tanda abriendo el enlace para compartir que hayas guardado o exportando un archivo CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el enlace para compartir si no hay servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Al pulsar Copiar enlace de la tanda, el estado actual (configuración, lista de turnos y casillas de pago) se codifica directamente después del símbolo # (hash) de la URL. Cuando otra persona abre ese enlace, su navegador lee el fragmento # y reconstruye el calendario. Ten presente que cualquier persona a quien envíes ese enlace podrá ver los nombres incluidos en él."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué hago si dos personas quieren compartir medio número en la tanda?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes registrar ambos nombres juntos dentro de un solo turno (por ejemplo: Sofía y Luis - medio número cada uno). Así el cálculo de fechas y de la bolsa por ronda se mantiene intacto, y cuando llegue ese turno la bolsa se divide a la mitad entre ambos participantes."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">$</span>
+          <span>TandaFácil</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/">Calculadora</a>
+          <a href="/como-organizar-una-tanda/">Cómo organizar</a>
+          <a href="/formato-de-tanda/">Formato imprimible</a>
+          <a href="/preguntas-frecuentes/" aria-current="page">Preguntas frecuentes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <div class="container">
+        <article class="card prose">
+          <span class="hero-eyebrow">Dudas comunes</span>
+          <h1>Preguntas frecuentes sobre tandas y TandaFácil</h1>
+          <p>
+            Aquí respondemos las preguntas más habituales sobre el cálculo de rondas,
+            fechas quincenales, números compartidos y funcionamiento técnico de la
+            herramienta.
+          </p>
+
+          <!-- ESPACIO_ANUNCIO: bloque reservado para publicidad futura (sin código de AdSense ni scripts externos) -->
+          <div class="ad-slot no-print" aria-hidden="true"><!-- ESPACIO_ANUNCIO_FAQ --></div>
+
+          <section class="faq-item">
+            <h2>
+              ¿La persona que recibe la tanda en una ronda también paga su aportación?
+            </h2>
+            <p>
+              Sí, en el esquema tradicional de tanda todos los integrantes aportan el
+              mismo monto en todas las rondas. Por ejemplo, en una tanda de 10 personas de
+              $500, la bolsa total es de $5,000: quien cobra recibe $4,500 reunidos por las
+              otras 9 personas más sus propios $500 de esa ronda. En la práctica muchos
+              organizadores simplemente no le cobran sus $500 ese día y le entregan los
+              $4,500 netos, lo cual equivale exactamente al mismo saldo final.
+            </p>
+          </section>
+
+          <section class="faq-item">
+            <h2>
+              ¿Cuál es la diferencia entre pago catorcenal y pago quincenal en la
+              calculadora?
+            </h2>
+            <p>
+              La frecuencia catorcenal suma exactamente 14 días calendario entre cada
+              ronda (por ejemplo, un viernes sí y un viernes no). En cambio, la frecuencia
+              quincenal sigue los días 15 y último día de cada mes, adaptándose de forma
+              automática a febrero (día 28 o 29 en año bisiesto) y a los meses de 30 o 31
+              días.
+            </p>
+          </section>
+
+          <section class="faq-item">
+            <h2>¿Cómo garantiza TandaFácil que el sorteo de números sea justo?</h2>
+            <p>
+              El sorteo utiliza el algoritmo de barajado Fisher–Yates alimentado por la
+              interfaz criptográfica del navegador (<code>crypto.getRandomValues</code>)
+              con muestreo sin sesgo de módulo. De esta manera cada permutación posible de
+              integrantes tiene la misma probabilidad matemática y no depende de cálculos
+              predecibles.
+            </p>
+          </section>
+
+          <section class="faq-item">
+            <h2>¿Dónde se guardan los nombres y el control de pagos de mi tanda?</h2>
+            <p>
+              TandaFácil no utiliza cuentas ni bases de datos en ningún servidor. Los datos
+              se guardan localmente en el navegador del dispositivo que estás usando
+              mediante <code>localStorage</code>. Si borras los datos del navegador o
+              cambias de teléfono, puedes recuperar o trasladar tu tanda abriendo el enlace
+              para compartir que hayas guardado o exportando un archivo CSV.
+            </p>
+          </section>
+
+          <section class="faq-item">
+            <h2>¿Cómo funciona el enlace para compartir si no hay servidor?</h2>
+            <p>
+              Al pulsar <em>Copiar enlace de la tanda</em>, el estado actual
+              (configuración, lista de turnos y casillas de pago) se codifica directamente
+              después del símbolo <code>#</code> (hash) de la URL. Cuando otra persona abre
+              ese enlace, su navegador lee el fragmento <code>#</code> y reconstruye el
+              calendario. Ten presente que cualquier persona a quien envíes ese enlace
+              podrá ver los nombres incluidos en él.
+            </p>
+          </section>
+
+          <section class="faq-item">
+            <h2>
+              ¿Qué hago si dos personas quieren compartir medio número en la tanda?
+            </h2>
+            <p>
+              Puedes registrar ambos nombres juntos dentro de un solo turno (por ejemplo:
+              <em>Sofía y Luis - medio número cada uno</em>). Así el cálculo de fechas y de
+              la bolsa por ronda se mantiene intacto, y cuando llegue ese turno la bolsa se
+              divide a la mitad entre ambos participantes.
+            </p>
+          </section>
+
+          <div class="btn-row" style="margin-top: 1.5rem">
+            <a class="btn btn-primary" href="/">Calcular mi tanda ahora</a>
+            <a class="btn btn-secondary" href="/como-organizar-una-tanda/">
+              Leer guía para organizar
+            </a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>TandaFácil</strong> — Herramienta gratuita de organización personal en tu
+          navegador. No capta ni intermedia dinero.
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Calculadora</a></li>
+          <li><a href="/como-organizar-una-tanda/">Guía</a></li>
+          <li><a href="/formato-de-tanda/">Formato imprimible</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="/terminos/">Términos</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/static-page.ts"></script>
+  </body>
+</html>

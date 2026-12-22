@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de tandas y sorteo de números | TandaFácil México</title>
+    <meta
+      name="description"
+      content="Organiza tu tanda, cundina o junta gratis y sin registro: calcula fechas semanales, catorcenales, quincenales o mensuales, sortea turnos al azar y lleva el control de pagos."
+    />
+    <link rel="canonical" href="https://tandafacil-mx.pages.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="TandaFácil" />
+    <meta
+      property="og:title"
+      content="Calculadora de tandas y sorteo de números | TandaFácil"
+    />
+    <meta
+      property="og:description"
+      content="Calcula cuánto se junta por ronda, genera fechas de cobro, sortea números de forma justa, comparte por WhatsApp y registra pagos desde tu navegador."
+    />
+    <meta property="og:url" content="https://tandafacil-mx.pages.dev/" />
+    <meta
+      property="og:image"
+      content="https://tandafacil-mx.pages.dev/og-image.svg"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span class="brand-badge" aria-hidden="true">$</span>
+          <span>TandaFácil</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/" aria-current="page">Calculadora</a>
+          <a href="/como-organizar-una-tanda/">Cómo organizar</a>
+          <a href="/formato-de-tanda/">Formato imprimible</a>
+          <a href="/preguntas-frecuentes/">Preguntas frecuentes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <div class="container" id="tanda-app">
+        <section class="hero no-print">
+          <span class="hero-eyebrow">Gratis · Sin registro · 100 % en tu navegador</span>
+          <h1>Calculadora de tandas y sorteo de números</h1>
+          <p class="hero-lead">
+            Planea tu tanda (también conocida como cundina, junta o san) en segundos:
+            calcula la bolsa por ronda y las fechas exactas de cobro, sortea los turnos de
+            manera transparente, envía el calendario por WhatsApp y lleva el control de
+            quién ya pagó.
+          </p>
+        </section>
+
+        <!-- ESPACIO_ANUNCIO: bloque superior reservado para publicidad futura (sin código de AdSense ni scripts externos) -->
+        <div class="ad-slot no-print" aria-hidden="true"><!-- ESPACIO_ANUNCIO_SUPERIOR --></div>
+
+        <div class="print-only" style="margin-bottom: 1rem">
+          <h2 id="print-tanda-title" style="margin-bottom: 0.25rem">Calendario de tanda</h2>
+          <p id="print-tanda-summary" style="margin: 0; font-size: 9.5pt"></p>
+        </div>
+
+        <div
+          id="shared-link-banner"
+          class="alert alert-info no-print"
+          role="region"
+          aria-label="Aviso de tanda compartida"
+          hidden
+        >
+          <span>
+            <strong>Enlace compartido cargado:</strong> estás viendo una tanda abierta
+            desde un enlace. Puedes guardarla en este dispositivo o volver a tu tanda
+            anterior.
+          </span>
+          <div class="btn-row">
+            <button type="button" id="btn-save-shared" class="btn btn-primary btn-sm">
+              Guardar en mi navegador
+            </button>
+            <button
+              type="button"
+              id="btn-dismiss-shared"
+              class="btn btn-secondary btn-sm"
+            >
+              Volver a mi tanda local
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 1: CALCULADORA -->
+        <section class="card no-print" aria-labelledby="h-paso-1">
+          <div class="card-header">
+            <h2 id="h-paso-1">
+              <span class="step-pill">1</span>Datos de la tanda
+            </h2>
+          </div>
+
+          <div
+            id="validation-errors"
+            class="alert alert-error"
+            role="alert"
+            aria-live="assertive"
+            hidden
+          ></div>
+
+          <div class="form-grid form-grid-5">
+            <div class="field">
+              <label for="tanda-title">Nombre de la tanda</label>
+              <input
+                type="text"
+                id="tanda-title"
+                maxlength="80"
+                placeholder="Ej. Tanda oficina"
+              />
+            </div>
+
+            <div class="field">
+              <label for="participant-count">Integrantes</label>
+              <input
+                type="number"
+                id="participant-count"
+                min="2"
+                max="100"
+                step="1"
+                inputmode="numeric"
+              />
+              <span class="field-hint">Mínimo 2, máximo 100</span>
+            </div>
+
+            <div class="field">
+              <label for="contribution-amount">Aportación (MXN)</label>
+              <input
+                type="number"
+                id="contribution-amount"
+                min="1"
+                max="1000000"
+                step="0.01"
+                inputmode="decimal"
+              />
+              <span class="field-hint">Por persona en cada ronda</span>
+            </div>
+
+            <div class="field">
+              <label for="frequency-select">Frecuencia de pago</label>
+              <select id="frequency-select">
+                <option value="semanal">Semanal (cada 7 días)</option>
+                <option value="catorcenal">Catorcenal (cada 14 días)</option>
+                <option value="quincenal">Quincenal (días 15 y último)</option>
+                <option value="mensual">Mensual</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="start-date">Fecha de inicio</label>
+              <input type="date" id="start-date" />
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-live="polite">
+            <div class="stat-box stat-box-highlight">
+              <div class="stat-label">Se junta por ronda (bolsa total)</div>
+              <div class="stat-value" id="stat-pool">$0</div>
+              <div class="stat-sub" id="stat-pool-sub"></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Aporta cada quien en total</div>
+              <div class="stat-value" id="stat-total-person">$0</div>
+              <div class="stat-sub" id="stat-total-person-sub"></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Duración y fechas</div>
+              <div class="stat-value" id="stat-duration">0 rondas</div>
+              <div class="stat-sub" id="stat-duration-sub"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 2: SORTEO DE NÚMEROS / ORDEN MANUAL -->
+        <section class="card no-print" aria-labelledby="h-paso-2">
+          <div class="card-header">
+            <h2 id="h-paso-2">
+              <span class="step-pill">2</span>Integrantes y sorteo justo de turnos
+            </h2>
+            <span id="order-mode-badge" class="badge-mode">Orden manual</span>
+          </div>
+
+          <div class="raffle-panel">
+            <div class="field">
+              <label for="bulk-names">
+                Lista de nombres (escribe o pega un nombre por línea)
+              </label>
+              <textarea
+                id="bulk-names"
+                rows="5"
+                placeholder="Ana&#10;Beto&#10;Carla&#10;Diego"
+              ></textarea>
+              <div class="btn-row" style="margin-top: 0.4rem">
+                <button
+                  type="button"
+                  id="btn-apply-names"
+                  class="btn btn-secondary btn-sm"
+                >
+                  Aplicar lista a los turnos
+                </button>
+                <button
+                  type="button"
+                  id="btn-match-count"
+                  class="btn btn-secondary btn-sm"
+                >
+                  Ajustar número de integrantes a esta lista
+                </button>
+              </div>
+            </div>
+
+            <div class="raffle-box">
+              <h3 style="margin-top: 0">Sorteo transparente</h3>
+              <p style="margin: 0 0 0.8rem; font-size: 0.92rem; color: var(--text-muted)">
+                Revuelve los nombres con el algoritmo <strong>Fisher–Yates</strong> usando
+                aleatoriedad criptográfica del navegador
+                (<code>crypto.getRandomValues</code>), sin favoritismos. Si prefieres
+                acordar números específicos, usa las flechas ↑ y ↓ en la tabla.
+              </p>
+              <button type="button" id="btn-shuffle-turns" class="btn btn-primary">
+                Sortear turnos al azar
+              </button>
+              <p
+                id="raffle-meta"
+                style="margin: 0.65rem 0 0; font-size: 0.83rem; color: var(--text-muted)"
+              ></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PASO 3: CALENDARIO IMPRIMIBLE Y WHATSAPP -->
+        <section class="card card-breakable" aria-labelledby="h-paso-3">
+          <div class="card-header">
+            <h2 id="h-paso-3">
+              <span class="step-pill no-print">3</span>Calendario de cobros por número
+            </h2>
+          </div>
+
+          <div class="btn-row no-print" style="margin-bottom: 0.85rem">
+            <button type="button" id="btn-copy-whatsapp" class="btn btn-whatsapp">
+              Copiar para WhatsApp
+            </button>
+            <a
+              id="btn-share-whatsapp"
+              class="btn btn-secondary"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Compartir por WhatsApp
+            </a>
+            <button type="button" id="btn-copy-url" class="btn btn-secondary">
+              Copiar enlace de la tanda
+            </button>
+            <button type="button" id="btn-print-calendar" class="btn btn-secondary">
+              Imprimir calendario
+            </button>
+          </div>
+
+          <div class="no-print" style="margin-bottom: 0.85rem">
+            <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; cursor: pointer">
+              <input
+                type="checkbox"
+                id="include-share-link"
+                checked
+                style="width: 1.05rem; height: 1.05rem; accent-color: var(--primary)"
+              />
+              Incluir enlace interactivo de la tanda dentro del mensaje de WhatsApp
+            </label>
+            <div
+              id="action-toast"
+              class="status-toast"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Turno</th>
+                  <th scope="col">Integrante</th>
+                  <th scope="col">Fecha de cobro</th>
+                  <th scope="col">Recibe (bolsa)</th>
+                  <th scope="col" class="no-print">Orden</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="wa-preview no-print">
+            <summary>Ver vista previa del texto para WhatsApp</summary>
+            <pre id="wa-preview-content" class="wa-preview-text"></pre>
+          </details>
+        </section>
+
+        <!-- ESPACIO_ANUNCIO: bloque intermedio reservado para publicidad futura (sin código de AdSense ni scripts externos) -->
+        <div class="ad-slot no-print" aria-hidden="true"><!-- ESPACIO_ANUNCIO_INTERMEDIO --></div>
+
+        <!-- PASO 4: CONTROL DE PAGOS -->
+        <section class="card card-breakable" aria-labelledby="h-paso-4">
+          <div class="card-header">
+            <h2 id="h-paso-4">
+              <span class="step-pill no-print">4</span>Control de pagos por ronda
+            </h2>
+            <span class="field-hint no-print">
+              Se guarda automáticamente en este navegador (localStorage)
+            </span>
+          </div>
+
+          <div class="tracker-toolbar no-print">
+            <div class="field" style="flex: 1; min-width: 15rem">
+              <label for="active-round-select">Selecciona la ronda para registrar pagos</label>
+              <select id="active-round-select"></select>
+            </div>
+            <div class="btn-row">
+              <button
+                type="button"
+                id="btn-mark-all-round"
+                class="btn btn-secondary btn-sm"
+              >
+                Marcar toda la ronda
+              </button>
+              <button
+                type="button"
+                id="btn-unmark-round"
+                class="btn btn-secondary btn-sm"
+              >
+                Limpiar ronda
+              </button>
+              <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">
+                Exportar CSV
+              </button>
+              <button type="button" id="btn-reset-tanda" class="btn btn-danger btn-sm">
+                Reiniciar tanda
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-card no-print">
+            <div class="progress-header">
+              <span id="round-progress-label">Ronda 1</span>
+              <span id="round-progress-amount">$0 de $0</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="round-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div
+            id="round-checklist"
+            class="round-checklist no-print"
+            aria-label="Pagos de la ronda seleccionada"
+          ></div>
+
+          <h3 style="margin-top: 0.5rem">Matriz completa de pagos (todas las rondas)</h3>
+          <div class="table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr id="matrix-thead-row"></tr>
+              </thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- GUÍA RÁPIDA EN INICIO -->
+        <section class="card prose no-print" aria-labelledby="h-como-funciona">
+          <h2 id="h-como-funciona">¿Cómo funciona esta calculadora de tandas?</h2>
+          <p>
+            En distintas regiones de México las tandas también se conocen como
+            <strong>cundinas</strong> (especialmente en el noroeste),
+            <strong>juntas</strong> o <strong>sanes</strong>. Consisten en un acuerdo de
+            confianza entre familiares, amistades o compañeros de trabajo donde cada
+            persona aporta una cantidad fija de forma periódica y, en cada ronda, un
+            integrante distinto recibe el total reunido.
+          </p>
+          <ul>
+            <li>
+              <strong>Frecuencia quincenal exacta (días 15 y último):</strong> a diferencia
+              de sumar siempre 15 días, TandaFácil respeta el calendario real de nómina en
+              México, ajustando febrero (28 o 29 días) y los meses de 30 o 31 días.
+            </li>
+            <li>
+              <strong>Sin cuentas ni servidores:</strong> tus nombres y pagos marcados se
+              guardan únicamente en el almacenamiento local de tu navegador
+              (<code>localStorage</code>). Si deseas mostrar el avance al grupo, genera un
+              enlace compartible donde la información viaja codificada en el fragmento
+              <code>#</code> de la dirección web.
+            </li>
+            <li>
+              <strong>Respaldo en papel o Excel:</strong> puedes imprimir el calendario en
+              una hoja limpia, descargar el control de pagos en formato CSV compatible con
+              Excel o usar nuestro
+              <a href="/formato-de-tanda/">formato de tanda en blanco para imprimir</a>.
+            </li>
+          </ul>
+          <p>
+            Si vas a iniciar un grupo por primera vez, revisa la guía paso a paso sobre
+            <a href="/como-organizar-una-tanda/">cómo organizar una tanda sin malentendidos</a>
+            o consulta las <a href="/preguntas-frecuentes/">preguntas frecuentes</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container footer-inner">
+        <div>
+          <strong>TandaFácil</strong> — Herramienta gratuita de organización personal en tu
+          navegador. No capta ni intermedia dinero.
+        </div>
+        <ul class="footer-links">
+          <li><a href="/como-organizar-una-tanda/">Guía</a></li>
+          <li><a href="/formato-de-tanda/">Formato imprimible</a></li>
+          <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+          <li><a href="/privacidad/">Privacidad</a></li>
+          <li><a href="/terminos/">Términos</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
