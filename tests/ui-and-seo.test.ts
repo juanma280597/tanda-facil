@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { STORAGE_KEY, createDefaultState, encodeStateToHash } from '../src/lib/state';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initPrintableSheet } from '../src/formato';
 import { initCalculatorApp } from '../src/main';
 
@@ -21,6 +22,89 @@ describe('Integración UI de la calculadora, sorteo, pagos y enlaces hash', () =
   beforeEach(() => {
     window.localStorage.clear();
     window.history.replaceState(null, '', '/');
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  function reload() {
+    loadHtmlBody('index.html');
+    initCalculatorApp();
+  }
+
+  const payment = () => document.querySelector<HTMLInputElement>('#round-checklist input')!;
+  const title = () => document.querySelector<HTMLInputElement>('#tanda-title')!.value;
+  const banner = () => document.getElementById('shared-link-banner')!;
+
+  function openShared() {
+    const local = JSON.stringify({ ...createDefaultState(), title: 'Alias B' });
+    localStorage.setItem(STORAGE_KEY, local);
+    const hash = encodeStateToHash({ ...createDefaultState(), title: 'Alias A' });
+    history.replaceState({ id: 3 }, '', '/ruta/?test=1' + hash);
+    reload();
+    expect(title()).toBe('Alias A');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(local);
+    return { local, hash };
+  }
+
+  it.each([true, false])('conserva la URL y pagos al copiar (éxito: %s)', async (success) => {
+    history.replaceState(null, '', '/?test=1');
+    reload();
+    const writeText = vi.fn(async (_url: string) => {
+      if (!success) throw new Error('Sin permiso');
+    });
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    document.getElementById('btn-copy-url')!.click();
+    await Promise.resolve();
+    expect(location.hash).toBe('');
+    expect(location.search).toBe('?test=1');
+    const url = writeText.mock.calls[0]![0];
+    expect(url).toMatch(/\/#t=/);
+    if (!success) {
+      const input = document.querySelector<HTMLInputElement>('#manual-share-url')!;
+      expect(input.hidden).toBe(false);
+      expect(input.value).toBe(url);
+      expect(input.selectionEnd).toBe(url.length);
+    }
+    payment().click();
+    reload();
+    expect(payment().checked).toBe(true);
+    expect(banner().hidden).toBe(true);
+  });
+
+  it('guarda el enlace sin agregar historial y recupera pagos posteriores', () => {
+    openShared();
+    const length = history.length;
+    document.getElementById('btn-save-shared')!.click();
+    expect(location.href).toBe(location.origin + '/ruta/?test=1');
+    expect(history.state).toEqual({ id: 3 });
+    expect(history.length).toBe(length);
+    payment().click();
+    reload();
+    expect(title()).toBe('Alias A');
+    expect(payment().checked).toBe(true);
+    expect(banner().hidden).toBe(true);
+  });
+
+  it('mantiene la importación aislada cuando falla el guardado', () => {
+    const { local, hash } = openShared();
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => { throw new Error(); });
+    document.getElementById('btn-save-shared')!.click();
+    expect(banner().hidden).toBe(false);
+    expect(location.hash).toBe(hash);
+    payment().click();
+    expect(localStorage.getItem(STORAGE_KEY)).toBe(local);
+  });
+
+  it('recupera la tanda independiente al recargar sin enlace', () => {
+    openShared();
+    payment().click();
+    history.replaceState(null, '', '/');
+    reload();
+    expect(title()).toBe('Alias B');
+    expect(payment().checked).toBe(false);
   });
 
   it('calcula montos, valida 1 integrante, sortea turnos, reordena y persiste pagos', () => {
@@ -106,8 +190,10 @@ describe('Integración UI de la calculadora, sorteo, pagos y enlaces hash', () =
     );
 
     // Generar enlace hash y simular apertura limpia desde URL compartida
+    const writeText = vi.fn<(url: string) => Promise<void>>().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
     (document.getElementById('btn-copy-url') as HTMLButtonElement).click();
-    const generatedHash = window.location.hash;
+    const generatedHash = new URL(writeText.mock.calls[0]![0]).hash;
     expect(generatedHash.startsWith('#t=')).toBe(true);
 
     window.localStorage.clear();

@@ -78,6 +78,9 @@
             desde un enlace. Puedes guardarla en este dispositivo o volver a tu tanda
             anterior.
           </span>
+          <span id="shared-save-error" role="alert" hidden>
+            No se pudo guardar en este navegador. Conserva el enlace e inténtalo de nuevo.
+          </span>
           <div class="btn-row">
             <button type="button" id="btn-save-shared" class="btn btn-primary btn-sm">
               Guardar en mi navegador
@@ -275,6 +278,7 @@
               />
               Incluir enlace interactivo de la tanda dentro del mensaje de WhatsApp
             </label>
+            <input type="text" id="manual-share-url" aria-label="Enlace para copiar" readonly hidden />
             <div
               id="action-toast"
               class="status-toast"

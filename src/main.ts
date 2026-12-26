@@ -85,11 +85,13 @@ function loadSavedState(): TandaState {
   }
 }
 
-function saveStateToLocalStorage(state: TandaState): void {
+function saveStateToLocalStorage(state: TandaState): boolean {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
   } catch {
     // En modo privado restringido donde localStorage falle, la app sigue operando en memoria.
+    return false;
   }
 }
 
@@ -114,6 +116,8 @@ export function initCalculatorApp(): void {
 
   // Banner de enlace compartido
   const sharedBanner = getRequiredElement<HTMLDivElement>('shared-link-banner');
+  const saveError = getRequiredElement<HTMLElement>('shared-save-error');
+  const manualUrl = getRequiredElement<HTMLInputElement>('manual-share-url');
   const saveSharedBtn = getRequiredElement<HTMLButtonElement>('btn-save-shared');
   const dismissSharedBtn = getRequiredElement<HTMLButtonElement>('btn-dismiss-shared');
 
@@ -455,6 +459,7 @@ export function initCalculatorApp(): void {
   }
 
   function renderAll(): void {
+    manualUrl.hidden = true;
     sharedBanner.hidden = !isViewingUnpersistedHash;
 
     const schedule = calculateTanda({
@@ -648,14 +653,18 @@ export function initCalculatorApp(): void {
 
   // Copiar enlace con estado en el hash (#t=...)
   copyUrlBtn.addEventListener('click', async () => {
-    const hash = encodeStateToHash(state);
-    window.history.replaceState(null, '', hash);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${hash}`;
+    const fullUrl = buildShareUrl(state);
+    manualUrl.hidden = true;
     try {
       await navigator.clipboard.writeText(fullUrl);
       showToast('Enlace de la tanda copiado al portapapeles.');
     } catch {
-      showToast('El enlace se actualizó en la barra de direcciones; cópialo desde ahí.');
+      if (fullUrl !== buildShareUrl(state)) return;
+      manualUrl.value = fullUrl;
+      manualUrl.hidden = false;
+      manualUrl.focus();
+      manualUrl.select();
+      showToast('No se pudo copiar automáticamente. Copia el enlace seleccionado.');
     }
   });
 
@@ -722,8 +731,12 @@ export function initCalculatorApp(): void {
 
   // Acciones del banner de enlace compartido
   saveSharedBtn.addEventListener('click', () => {
+    if (!saveStateToLocalStorage(state)) {
+      saveError.hidden = false;
+      return;
+    }
+    window.history.replaceState(history.state, '', window.location.pathname + window.location.search);
     isViewingUnpersistedHash = false;
-    saveStateToLocalStorage(state);
     sharedBanner.hidden = true;
     showToast('Tanda compartida guardada en este navegador.');
   });
@@ -742,6 +755,7 @@ export function initCalculatorApp(): void {
     const nextFromHash = decodeStateFromHash(window.location.hash);
     if (nextFromHash) {
       isViewingUnpersistedHash = true;
+      saveError.hidden = true;
       state = nextFromHash;
       syncFormInputsFromState();
       renderValidationErrors([]);
