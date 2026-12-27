@@ -318,7 +318,7 @@ textarea:focus {
   font-weight: 600;
 }
 
-.alert-info {
+.alert-info:not([hidden]) {
   background: var(--accent-soft);
   border: 1px solid #ebd0a7;
   color: #5c3400;
